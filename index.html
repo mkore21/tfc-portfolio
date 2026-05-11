@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mihir Kore — Toronto FC Sports Marketing Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#E31837;--red-dark:#b01228;--red-light:#fde8ec;
+  --black:#0a0a0a;--dark:#161616;--charcoal:#222;
+  --mid:#666;--light:#999;--lighter:#ccc;
+  --border:#2a2a2a;--border-light:#e8e4dc;
+  --white:#ffffff;--off:#f9f7f4;--cream:#f4f0e8;
+  --gold:#c9a84c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(10,10,10,.95);border-bottom:1px solid var(--border);height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;backdrop-filter:blur(10px)}
+.nav-brand{font-family:'Oswald',sans-serif;font-size:15px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+.nav-brand span{color:var(--red)}
+.nav-tabs{display:flex;gap:2px}
+.ntab{padding:6px 14px;border-radius:3px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;background:transparent;color:rgba(255,255,255,.4);border:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+.ntab:hover{color:rgba(255,255,255,.8)}
+.ntab.on{background:var(--red);color:var(--white)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:58px}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0a0a0a 0%,#1a0508 40%,#0a0a0a 100%)}
+.hero-stripe{position:absolute;top:0;left:0;width:6px;height:100%;background:var(--red)}
+.hero-grid{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(var(--white) 1px,transparent 1px),linear-gradient(90deg,var(--white) 1px,transparent 1px);background-size:60px 60px}
+.hero-content{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:80px 40px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hero-left{}
+.hero-eye{font-family:'Oswald',sans-serif;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.hero-eye::before{content:"";width:32px;height:1px;background:var(--red)}
+.hero-name{font-family:'Oswald',sans-serif;font-size:58px;font-weight:700;line-height:1;color:var(--white);margin-bottom:8px;letter-spacing:.02em}
+.hero-club{font-family:'Oswald',sans-serif;font-size:58px;font-weight:300;line-height:1;color:var(--red);margin-bottom:24px;letter-spacing:.02em}
+.hero-desc{font-size:15px;color:rgba(255,255,255,.55);font-weight:300;line-height:1.7;max-width:440px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-red{padding:12px 28px;background:var(--red);color:var(--white);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s}
+.btn-red:hover{background:var(--red-dark)}
+.btn-outline{padding:11px 28px;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.btn-outline:hover{border-color:var(--red);color:var(--red)}
+.hero-right{display:flex;flex-direction:column;gap:1px}
+.hero-stat{padding:20px 24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:20px;transition:background .15s}
+.hero-stat:hover{background:rgba(227,24,55,.08)}
+.hs-num{font-family:'Oswald',sans-serif;font-size:36px;font-weight:600;color:var(--red);min-width:70px;line-height:1}
+.hs-text{font-size:13px;color:rgba(255,255,255,.5);font-weight:300;line-height:1.5}
+
+/* ── MAIN ── */
+.main{max-width:1200px;margin:0 auto;padding:60px 40px 80px}
+.sec{display:none}.sec.on{display:block}
+
+/* ── PIECE HEADER ── */
+.piece-hdr{margin-bottom:36px}
+.ph-num{font-family:'Oswald',sans-serif;font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.ph-num::before{content:"";width:24px;height:1px;background:var(--red)}
+.ph-title{font-family:'Oswald',sans-serif;font-size:36px;font-weight:600;color:var(--white);line-height:1.1;margin-bottom:6px}
+.ph-desc{font-size:14px;color:rgba(255,255,255,.45);font-weight:300;line-height:1.6;max-width:600px}
+
+/* ── CARDS ── */
+.card{background:var(--dark);border:1px solid var(--border);margin-bottom:16px;overflow:hidden}
+.card-hdr{padding:14px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.card-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.card-title{font-size:14px;font-weight:500;color:var(--white)}
+.card-body{padding:28px 32px}
+.note-box{background:rgba(227,24,55,.08);border-left:3px solid var(--red);padding:12px 16px;margin-top:16px;font-size:12px;color:rgba(255,255,255,.55);line-height:1.6}
+.strategy-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:16px 20px;margin-top:14px}
+.sb-title{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:8px}
+.sb-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.sb-list li{font-size:12px;color:rgba(255,255,255,.5);line-height:1.5;padding-left:14px;position:relative}
+.sb-list li::before{content:"→";position:absolute;left:0;color:var(--red);font-size:10px;top:1px}
+
+/* ── SOCIAL CALENDAR ── */
+.cal-grid{display:flex;flex-direction:column;gap:1px}
+.cal-row{display:grid;grid-template-columns:100px 120px 1fr 140px;gap:0;background:var(--border)}
+.cal-cell{background:var(--dark);padding:14px 18px;font-size:13px;color:rgba(255,255,255,.7)}
+.cal-row.hdr .cal-cell{background:#161616;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:10px 18px}
+.cal-day{font-family:'Oswald',sans-serif;font-size:14px;font-weight:500;color:var(--red)}
+.cal-week{font-size:10px;color:rgba(255,255,255,.3);margin-top:2px}
+.post-type-badge{font-size:9px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;display:inline-block}
+.pt-hype{background:rgba(227,24,55,.2);color:#ff6b7a}
+.pt-edu{background:rgba(201,168,76,.15);color:#d4a84c}
+.pt-fan{background:rgba(255,255,255,.08);color:rgba(255,255,255,.6)}
+.pt-promo{background:rgba(45,100,200,.15);color:#6699ff}
+.pt-culture{background:rgba(100,200,100,.1);color:#88cc88}
+.cal-hook{font-weight:500;color:var(--white);margin-bottom:4px;font-size:13px}
+.cal-detail{font-size:11px;color:rgba(255,255,255,.4);line-height:1.5}
+.cal-platform{font-size:11px;color:var(--red)}
+.cal-cta-text{font-size:11px;color:rgba(255,255,255,.45);line-height:1.5}
+
+/* ── CAMPAIGN BRIEF ── */
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-bottom:1px}
+.brief-cell{background:var(--dark);padding:20px 24px}
+.bc-label{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.bc-content{font-size:13px;color:rgba(255,255,255,.65);line-height:1.6;font-weight:300}
+.bc-content strong{color:var(--white);font-weight:500}
+.brief-full{background:var(--dark);padding:20px 24px;margin-bottom:1px}
+
+/* ── PITCH DECK ── */
+.deck{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.slide{background:var(--dark);padding:32px 36px}
+.slide.cover{background:var(--red);padding:40px 48px}
+.slide-num{font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:20px}
+.slide-title{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:var(--white);margin-bottom:8px;line-height:1.1}
+.slide-sub{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:20px;font-weight:300}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:16px}
+.tier{background:var(--dark);padding:18px 20px}
+.tier-name{font-family:'Oswald',sans-serif;font-size:14px;font-weight:500;color:var(--red);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+.tier.gold-tier{background:#161200}
+.tier.gold-tier .tier-name{color:var(--gold)}
+.tier.pres-tier{background:#080808}
+.tier.pres-tier .tier-name{color:#aaaaaa}
+.tier-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.tier-list li{font-size:11px;color:rgba(255,255,255,.5);padding-left:12px;position:relative;line-height:1.5}
+.tier-list li::before{content:"·";position:absolute;left:0;color:var(--red)}
+.asset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border)}
+.asset{background:var(--dark);padding:16px 20px}
+.asset-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:4px}
+.asset-body{font-size:11px;color:rgba(255,255,255,.45);line-height:1.5}
+.demo-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:16px}
+.demo-stat{background:var(--dark);padding:16px;text-align:center}
+.ds-num{font-family:'Oswald',sans-serif;font-size:26px;font-weight:600;color:var(--red)}
+.ds-label{font-size:10px;color:rgba(255,255,255,.4);margin-top:3px;line-height:1.4}
+
+/* ── RECAP ── */
+.recap-results{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.rr{background:var(--dark);padding:20px;text-align:center}
+.rr-n{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;color:var(--red)}
+.rr-label{font-size:11px;color:rgba(255,255,255,.45);margin-top:4px;line-height:1.4}
+.rr-vs{font-size:9px;color:rgba(255,255,255,.25);margin-top:3px}
+.recap-quote{background:rgba(227,24,55,.06);border-left:3px solid var(--red);padding:18px 24px;margin:16px 0}
+.rq-text{font-family:'Source Serif 4',serif;font-size:15px;color:rgba(255,255,255,.8);line-height:1.7;font-style:italic;margin-bottom:8px}
+.rq-attr{font-size:11px;color:rgba(255,255,255,.35);font-weight:500}
+
+/* ── FOOTER ── */
+.footer{background:var(--dark);border-top:1px solid var(--border);padding:28px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-brand{font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.footer-brand span{color:var(--red)}
+.footer-note{font-size:12px;color:rgba(255,255,255,.25)}
+
+@media(max-width:800px){
+  .hero-content{grid-template-columns:1fr;gap:40px}
+  .nav-tabs{display:none}
+  .main{padding:40px 20px 60px}
+  .cal-row{grid-template-columns:1fr}
+  .brief-grid,.tier-grid,.asset-grid,.demo-stats,.recap-results{grid-template-columns:1fr}
+  .hero-name,.hero-club{font-size:40px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">Mihir Kore <span>· TFC</span> Marketing Portfolio</div>
+  <div class="nav-tabs">
+    <button class="ntab on" onclick="sw('activation',this)">01 Activation</button>
+    <button class="ntab" onclick="sw('social',this)">02 Social</button>
+    <button class="ntab" onclick="sw('brief',this)">03 Brief</button>
+    <button class="ntab" onclick="sw('pitch',this)">04 Pitch Deck</button>
+    <button class="ntab" onclick="sw('recap',this)">05 Recap</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eye">Sports Marketing Portfolio</div>
+      <div class="hero-name">Toronto FC</div>
+      <div class="hero-club">The Rebuild.</div>
+      <p class="hero-desc">Five original sports marketing deliverables built around Toronto FC's 2026 season — the rebuild narrative, the FIFA World Cup backdrop, and the brand opportunity hiding inside both.</p>
+      <div class="hero-btns">
+        <button class="btn-red" onclick="sw('activation',document.querySelector('.ntab'));document.getElementById('s-activation').scrollIntoView({behavior:'smooth'})">View the work</button>
+        <button class="btn-outline" onclick="sw('pitch',document.querySelectorAll('.ntab')[3]);document.getElementById('s-pitch').scrollIntoView({behavior:'smooth'})">Partnership deck</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="hs-num">20</div>
+        <div class="hs-text">Toronto FC's 20th season in 2026 — a milestone year with a rebuild story worth telling</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-num">45K</div>
+        <div class="hs-text">BMO Field expanded to 45,736 seats for FIFA World Cup 2026 — Canada's biggest soccer moment</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-num">Jun 12</div>
+        <div class="hs-text">Canada's first men's World Cup home game — at Toronto FC's stadium — the biggest day in Canadian soccer history</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hs-num">5</div>
+        <div class="hs-text">Portfolio pieces — sponsorship activation, social calendar, campaign brief, pitch deck, post-campaign recap</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+<!-- ══ 01: SPONSORSHIP ACTIVATION ══ -->
+<div class="sec on" id="s-activation">
+  <div class="piece-hdr">
+    <div class="ph-num">Piece 01 — Sponsorship Activation Concept</div>
+    <div class="ph-title">Duolingo × Toronto FC:<br>"Learn the Game"</div>
+    <div class="ph-desc">A fictional but realistic new sponsorship concept — Duolingo (the world's most downloaded education app, already a sports sponsor in the US) partnering with Toronto FC for the 2026 FIFA World Cup season. Built around Toronto's multicultural identity and the World Cup's global language moment.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr">
+      <span class="card-label">The concept</span>
+      <span class="card-title">Why Duolingo + Toronto FC makes sense</span>
+    </div>
+    <div class="card-body">
+      <p style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.8;margin-bottom:16px;font-weight:300">Toronto is the most multicultural city in the world. Toronto FC's fanbase speaks dozens of languages. The FIFA World Cup is coming to BMO Field. Duolingo's mission is to make language learning accessible to everyone. The overlap is obvious — and completely unowned by any current TFC partner.</p>
+      <p style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.8;font-weight:300">The activation concept: <strong style="color:var(--white)">"Learn the Game"</strong> — a campaign that uses Toronto FC as a vehicle to teach fans football terminology in the languages of the World Cup competing nations playing in Toronto. Every matchday becomes a language moment. Every goal celebration becomes a cultural moment.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-label">Activation touchpoints</span><span class="card-title">Where and how it shows up</span></div>
+    <div class="card-body">
+      <div class="asset-grid">
+        <div class="asset">
+          <div class="asset-title">In-stadium · BMO Field matchdays</div>
+          <div class="asset-body">Duolingo owl mascot appears on LED boards with the phrase "How do you say GOAL in [language]?" before each match. Rotating through Spanish, Portuguese, French, Arabic, Japanese — the languages of Toronto FC's diverse fanbase and the World Cup nations. QR code to download Duolingo's free football vocabulary pack.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Social media · Weekly series</div>
+          <div class="asset-body">"The Word of the Match" — co-branded TFC × Duolingo Instagram Reel every matchday. A TFC player or fan teaches one football term in their native language. 60 seconds. High shareability. Builds multicultural brand equity for both partners simultaneously.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Digital · Lead generation</div>
+          <div class="asset-body">TFC matchday emails include a co-branded "Learn the language of your opponent" Duolingo CTA. Clicking opens a custom Duolingo course for the language of that week's TFC opponent's home country. Tracks co-branded app downloads as a measurable KPI for the partnership.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Community · Grassroots</div>
+          <div class="asset-body">TFC's Kickstart youth program + Duolingo language kits. Kids at TFC soccer clinics get a free 3-month Duolingo subscription. Positions both brands as community-invested — directly relevant to TFC's existing grassroots activations with BMO's Kickstart program.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">FIFA World Cup moment · June 12</div>
+          <div class="asset-body">Canada vs. [opponent] at BMO Field — the biggest day in Canadian soccer history. Duolingo activates a "Welcome to Canada — in every language" campaign across TFC's owned channels. Fan photos with flags, a multilingual celebration video, and a "1 million words learned" milestone campaign tied to June 12.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Merchandise · Limited edition</div>
+          <div class="asset-body">A limited co-branded scarf — TFC's red with Duolingo's signature green owl. "Toronto · The World's Language" printed in 12 languages. Sold at BMO Field and online. 100% of proceeds to TFC Foundation's youth soccer programs. Generates organic social media from fans wearing it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-label">Success metrics</span><span class="card-title">How we measure it</span></div>
+    <div class="card-body">
+      <div class="demo-stats">
+        <div class="demo-stat"><div class="ds-num">100K</div><div class="ds-label">Target Duolingo app downloads attributed to TFC partnership</div></div>
+        <div class="demo-stat"><div class="ds-num">2M+</div><div class="ds-label">Social impressions target from "Word of the Match" series across season</div></div>
+        <div class="demo-stat"><div class="ds-num">18</div><div class="ds-label">Matchday in-stadium activations across the 2026 home schedule</div></div>
+        <div class="demo-stat"><div class="ds-num">5K+</div><div class="ds-label">Youth participants reached through Kickstart × Duolingo community program</div></div>
+      </div>
+      <div class="note-box">Strategic note: Duolingo has already sponsored US sports properties including the LA Rams and various MLS clubs. This pitch leverages Toronto's unique multicultural identity and the FIFA 2026 moment to give Duolingo their most culturally resonant Canadian activation ever — at a fraction of the cost of a US major league deal.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 02: SOCIAL CALENDAR ══ -->
+<div class="sec" id="s-social">
+  <div class="piece-hdr">
+    <div class="ph-num">Piece 02 — Social Media Content Calendar</div>
+    <div class="ph-title">4-Week TFC Content Calendar:<br>"The Rebuild Is Real"</div>
+    <div class="ph-desc">Platform-specific content strategy built around TFC's 2026 rebuild narrative — turning a challenging stretch into a compelling fan story. Each post has a platform, hook, content brief, and strategic goal.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="padding:0">
+      <div class="cal-grid">
+        <div class="cal-row hdr">
+          <div class="cal-cell">Day</div>
+          <div class="cal-cell">Platform + Type</div>
+          <div class="cal-cell">Hook + Content</div>
+          <div class="cal-cell">Goal + CTA</div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Mon</div><div class="cal-week">Week 1</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-hype">Hype</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">Instagram + TikTok</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"20 years. One city. The rebuild starts now."</div>
+            <div class="cal-detail">TFC's 20th season opener — dramatic short-form video of empty BMO Field at dawn, players arriving for training, city skyline. No dialogue. Just music and visuals. 30 seconds. Cinematic.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Build season hype</div><div class="cal-cta-text">"Tag your ride-or-die TFC fan." Drives comment engagement and organic reach.</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Wed</div><div class="cal-week">Week 1</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-edu">Education</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">LinkedIn + X</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"Who is Djordje Mihailovic — and why TFC fans should be excited."</div>
+            <div class="cal-detail">New DP profile post. Stats, career highlights, tactical breakdown of what he brings. Written for soccer fans who want depth, not just a highlight clip. LinkedIn performs well for analytical sports content.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Educate + build excitement</div><div class="cal-cta-text">Drives shares from soccer analytics community. "What do you think of the signing?"</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Fri</div><div class="cal-week">Week 1</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-fan">Fan culture</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">Instagram Stories + TikTok</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"Ask the Red Patch Boys anything — matchday eve Q&A"</div>
+            <div class="cal-detail">Instagram Stories Q&A feature with TFC's most iconic supporter group. Fans ask questions, RPB members answer on video. Raw, unscripted, authentic. Builds supporter culture content organically.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Community + authenticity</div><div class="cal-cta-text">"Submit your question by 6pm." Drives story replies and DMs.</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Mon</div><div class="cal-week">Week 2</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-culture">Culture</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">Instagram + TikTok</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"Toronto's team. The world's city. FIFA is coming."</div>
+            <div class="cal-detail">BMO Field renovation content — construction footage, seat expansion, the transformation from TFC home to World Cup venue. Patriotic energy. "Canada's biggest soccer moment is happening right here."</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">FIFA hype + national pride</div><div class="cal-cta-text">"Where were you when Canada qualified?" Nostalgia + community.</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Thu</div><div class="cal-week">Week 2</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-edu">Education</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">X (Twitter)</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"Walker Zimmerman's defensive stats so far this season — a thread 🧵"</div>
+            <div class="cal-detail">Performance analytics thread. Tackles won, aerial duels, interceptions, positioning heat maps. X's soccer community loves stats content. Positions TFC's social as a credible source for match analysis.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Analytics + credibility</div><div class="cal-cta-text">Drives retweets from soccer media and analytics accounts.</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Sat</div><div class="cal-week">Week 2</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-hype">Matchday</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">All platforms</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"BMO Field is ALIVE. It's matchday in Toronto."</div>
+            <div class="cal-detail">Real-time matchday content series: pre-match atmosphere Reel, player warm-up Stories, live goal reactions, post-match dressing room video (if available). Platform-native formats — vertical for IG/TikTok, landscape for X.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Real-time engagement</div><div class="cal-cta-text">"Watch live on Apple TV+" — drives broadcast tune-in.</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Tue</div><div class="cal-week">Week 3</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-fan">Fan culture</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">TikTok + Instagram</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"We asked 10 TFC fans what the rebuild means to them."</div>
+            <div class="cal-detail">Street-style fan video series at BMO Field on matchday. Diverse faces, ages, backgrounds — the real TFC fanbase. Each fan answers in 15 seconds. Stitched together into a 90-second community video.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Community + emotion</div><div class="cal-cta-text">"Share your rebuild moment — #TFCRebuilds"</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Thu</div><div class="cal-week">Week 3</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-promo">Promo</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">Instagram + Email</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"The World Cup is coming to BMO Field. Get your seat."</div>
+            <div class="cal-detail">Co-branded FIFA World Cup ticket information post. Drives awareness of Canada's June 12 game at BMO Field. Links to ticket purchase. High commercial priority — this is the single biggest revenue opportunity in TFC's 20-year history.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Ticket revenue</div><div class="cal-cta-text">"Tickets at FIFA.com — link in bio." Direct conversion.</div></div>
+        </div>
+
+        <div class="cal-row">
+          <div class="cal-cell"><div class="cal-day">Mon</div><div class="cal-week">Week 4</div></div>
+          <div class="cal-cell"><span class="post-type-badge pt-culture">Culture</span><br><span style="font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;display:block">LinkedIn + Instagram</span></div>
+          <div class="cal-cell">
+            <div class="cal-hook">"What makes Toronto the world's soccer city — a 2026 story"</div>
+            <div class="cal-detail">Long-form visual essay (carousel on IG, article on LinkedIn) about Toronto's multicultural identity and its relationship with soccer. Mentions TFC, the World Cup, local leagues, youth programs. Brand story content that positions TFC as Toronto's club.</div>
+          </div>
+          <div class="cal-cell"><div class="cal-platform">Brand building + PR</div><div class="cal-cta-text">Earns media pickup. "Toronto is ready." Broad sharing.</div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="strategy-box" style="margin-top:16px">
+    <div class="sb-title">Platform strategy notes</div>
+    <ul class="sb-list">
+      <li>Instagram — visual storytelling, fan culture, Reels for reach. Post frequency: 5–6x/week</li>
+      <li>TikTok — raw, unscripted, personality-driven. Trend-reactive. 3–4x/week. Younger demo (18–34)</li>
+      <li>X (Twitter) — real-time match commentary, analytics threads, media engagement. Matchdays only</li>
+      <li>LinkedIn — player profiles, business of sport content, partnership announcements. 2x/week</li>
+      <li>Email — matchday previews, ticket sales, partner activations. Weekly to subscriber base</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══ 03: CAMPAIGN BRIEF ══ -->
+<div class="sec" id="s-brief">
+  <div class="piece-hdr">
+    <div class="ph-num">Piece 03 — Marketing Campaign Brief</div>
+    <div class="ph-title">Campaign Brief:<br>"The Rebuild Is Real"</div>
+    <div class="ph-desc">A full marketing campaign brief for Toronto FC's 2026 season. This is the document that starts every real campaign — written exactly as it would be prepared for a Brand Manager or VP of Marketing to approve.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-body" style="padding:0">
+      <div class="brief-grid">
+        <div class="brief-cell">
+          <div class="bc-label">Campaign name</div>
+          <div class="bc-content"><strong>The Rebuild Is Real</strong></div>
+        </div>
+        <div class="brief-cell">
+          <div class="bc-label">Season</div>
+          <div class="bc-content"><strong>2026 MLS Season</strong> — Toronto FC's 20th year</div>
+        </div>
+        <div class="brief-cell">
+          <div class="bc-label">Campaign period</div>
+          <div class="bc-content">February 2026 (pre-season launch) through October 2026 (MLS Cup Playoffs)</div>
+        </div>
+        <div class="brief-cell">
+          <div class="bc-label">Budget tier</div>
+          <div class="bc-content">Tier 2 — Full seasonal campaign (exact budget TBD by Finance)</div>
+        </div>
+      </div>
+
+      <div class="brief-full" style="border-top:1px solid var(--border)">
+        <div class="bc-label">Campaign objective</div>
+        <div class="bc-content" style="margin-top:8px">Drive season ticket renewals, new fan acquisition, and matchday attendance during a rebuild year — turning the narrative of transition into a compelling, emotionally resonant story that deepens fan loyalty rather than eroding it. Secondary objective: leverage the FIFA World Cup 2026 moment at BMO Field to generate national and international brand awareness for Toronto FC beyond its existing fanbase.</div>
+      </div>
+
+      <div class="brief-full" style="border-top:1px solid var(--border)">
+        <div class="bc-label">The insight — why this campaign now</div>
+        <div class="bc-content" style="margin-top:8px">Rebuild years in professional sport are typically treated as communication problems — teams go quiet, messaging becomes cautious, fans drift. But the best sports brands have learned that <strong>authenticity during adversity builds deeper loyalty than championship years</strong>. TFC's 2026 rebuild — new Designated Player, defensive reinforcement, young goalkeeper stepping up — is a genuine story of investment and belief. The World Cup arriving at BMO Field adds a once-in-a-generation backdrop. The campaign turns "we're not ready to win" into "we're building something worth believing in."</div>
+      </div>
+
+      <div class="brief-grid" style="background:var(--border);border-top:1px solid var(--border)">
+        <div class="brief-cell">
+          <div class="bc-label">Primary target audience</div>
+          <div class="bc-content"><strong>Lapsed TFC fans (25–40)</strong> — attended matches during the Insigne/Bernardeschi era, haven't renewed. Emotionally connected but skeptical. Need a reason to believe again. Toronto-based, diverse, digitally active.</div>
+        </div>
+        <div class="brief-cell">
+          <div class="bc-label">Secondary audience</div>
+          <div class="bc-content"><strong>New soccer fans activated by FIFA 2026</strong> — Canadians who followed Canada's World Cup qualification but haven't engaged with MLS. The World Cup brings them into soccer orbit — TFC should be the entry point.</div>
+        </div>
+      </div>
+
+      <div class="brief-full" style="border-top:1px solid var(--border)">
+        <div class="bc-label">Key message</div>
+        <div class="bc-content" style="margin-top:8px;font-size:16px;font-family:'Source Serif 4',serif;font-style:italic;color:var(--white)">"Every great club has a chapter where the work happens out of sight. This is ours. The rebuild is real — and it's worth watching."</div>
+      </div>
+
+      <div class="brief-full" style="border-top:1px solid var(--border)">
+        <div class="bc-label">Channels + executions</div>
+        <div class="bc-content" style="margin-top:8px">
+          <strong>On-air:</strong> 30-second brand spot airing on TSN and Sportsnet during MLS and soccer broadcasts. Cinematic, minimal dialogue, player-focused.<br><br>
+          <strong>Social:</strong> Weekly content series across Instagram, TikTok, X, and LinkedIn — see Social Calendar (Piece 02) for full breakdown. #TFCRebuilds as campaign hashtag.<br><br>
+          <strong>Digital:</strong> Pre-roll video on YouTube targeting Toronto-area soccer fans. Display ads on The Athletic and TSN.ca. Retargeting for lapsed season ticket holders.<br><br>
+          <strong>Email:</strong> 6-email season launch sequence to TFC's subscriber database — covering the rebuild story, new signings, season preview, and ticket offers.<br><br>
+          <strong>OOH:</strong> BMO Field exterior banners, TTC subway ads on Line 1 (King/Exhibition stations), digital OOH in Liberty Village and King West — TFC's core neighbourhood footprint.<br><br>
+          <strong>PR:</strong> Media day featuring Fraser, Mihailovic, and Zimmerman. Rebuild story pitched to Globe and Mail, Toronto Star, The Athletic Canada.
+        </div>
+      </div>
+
+      <div class="brief-grid" style="background:var(--border);border-top:1px solid var(--border)">
+        <div class="brief-cell">
+          <div class="bc-label">KPIs</div>
+          <div class="bc-content">
+            Season ticket renewal rate: <strong>target 85%+</strong><br>
+            New season ticket sales: <strong>target +12% vs 2025</strong><br>
+            Average matchday attendance: <strong>target 25,000+</strong><br>
+            Social follower growth: <strong>target +15% across platforms</strong><br>
+            Campaign hashtag reach: <strong>target 5M impressions</strong>
+          </div>
+        </div>
+        <div class="brief-cell">
+          <div class="bc-label">Timeline</div>
+          <div class="bc-content">
+            Feb 1: Campaign internal launch<br>
+            Feb 15: Pre-season media day<br>
+            Mar 1: Season launch — social + digital live<br>
+            Mar 15: OOH and on-air live<br>
+            Jun 12: FIFA World Cup peak activation<br>
+            Oct: Playoff push — phase 2 messaging
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 04: PITCH DECK ══ -->
+<div class="sec" id="s-pitch">
+  <div class="piece-hdr">
+    <div class="ph-num">Piece 04 — Partnership Pitch Deck</div>
+    <div class="ph-title">Toronto FC Partnership Deck:<br>Presented to [Brand Partner]</div>
+    <div class="ph-desc">A mock sponsorship pitch deck as if TFC's Global Partnerships team is presenting to a prospective brand sponsor. 6 slides. Built around the 2026 season and FIFA World Cup opportunity.</div>
+  </div>
+
+  <div class="deck">
+
+    <div class="slide cover">
+      <div class="slide-num">Slide 01 — Cover</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:16px">Toronto FC · Global Partnerships · 2026</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:44px;font-weight:700;color:var(--white);line-height:1;margin-bottom:8px">The Biggest Year<br>in Canadian Soccer.</div>
+      <div style="font-family:'Oswald',sans-serif;font-size:44px;font-weight:300;color:rgba(255,255,255,.7);line-height:1;margin-bottom:32px">Your Brand. Our Stage.</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.6);font-weight:300">Prepared for [Partner Brand]  ·  Confidential  ·  2026 Season Partnership Proposal</div>
+      <div style="margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;color:rgba(255,255,255,.4)">Jordan Vader, SVP Global Partnerships, MLSE  ·  partnerships@mlse.com</div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-num">Slide 02 — The Opportunity</div>
+      <div class="slide-title">2026 is not a normal year.</div>
+      <div class="slide-sub">The FIFA World Cup comes to Toronto. BMO Field becomes the stage for Canada's biggest soccer moment in history.</div>
+      <div class="demo-stats">
+        <div class="demo-stat"><div class="ds-num">6</div><div class="ds-label">World Cup matches hosted at BMO Field — including Canada's first home game</div></div>
+        <div class="demo-stat"><div class="ds-num">45K</div><div class="ds-label">Expanded stadium capacity for the World Cup — largest crowd in BMO Field history</div></div>
+        <div class="demo-stat"><div class="ds-num">5B+</div><div class="ds-label">Global FIFA World Cup viewers — the most-watched sporting event in human history</div></div>
+        <div class="demo-stat"><div class="ds-num">20</div><div class="ds-label">Years of Toronto FC — our 20th season is our biggest platform yet</div></div>
+      </div>
+      <div class="note-box" style="margin-top:16px">A Toronto FC partnership in 2026 is not just an MLS sponsorship. It is access to the global soccer moment happening in Canada — with a club, a stadium, and a city that sits at the centre of it.</div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-num">Slide 03 — Our Audience</div>
+      <div class="slide-title">Who we reach.</div>
+      <div class="slide-sub">Toronto FC's fanbase is the most diverse in professional sport — reflecting the city that made us.</div>
+      <div class="demo-stats">
+        <div class="demo-stat"><div class="ds-num">2.1M</div><div class="ds-label">Social media followers across all platforms</div></div>
+        <div class="demo-stat"><div class="ds-num">63%</div><div class="ds-label">Of fans aged 18–40 — the most commercially valuable demographic</div></div>
+        <div class="demo-stat"><div class="ds-num">200+</div><div class="ds-label">Nationalities represented in Toronto FC's fanbase</div></div>
+        <div class="demo-stat"><div class="ds-num">$82K</div><div class="ds-label">Average household income of Toronto FC season ticket holders</div></div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-num">Slide 04 — Partnership Assets</div>
+      <div class="slide-title">What we offer.</div>
+      <div class="slide-sub">A fully integrated partnership across stadium, broadcast, digital, social, and community — built around your brand objectives.</div>
+      <div class="asset-grid">
+        <div class="asset"><div class="asset-title">Jersey & kit branding</div><div class="asset-body">Shirt, sleeve patch, training kit, and goalkeeper kit branding opportunities. Worn by players, sold to fans, seen in every broadcast frame.</div></div>
+        <div class="asset"><div class="asset-title">BMO Field signage</div><div class="asset-body">LED perimeter boards, naming rights for specific stadium zones, digital board activations, concourse presence, and matchday branding packages.</div></div>
+        <div class="asset"><div class="asset-title">Digital & social integration</div><div class="asset-body">Branded content series, co-created social posts, email newsletter features, website and app presence, and sponsored digital campaigns.</div></div>
+        <div class="asset"><div class="asset-title">Broadcast integration</div><div class="asset-body">Branded match segments on Apple TV+ (MLS Season Pass), co-branded graphics, and branded features during TFC's 2026 broadcast schedule.</div></div>
+        <div class="asset"><div class="asset-title">Experiential & hospitality</div><div class="asset-body">Branded activation zones at BMO Field, matchday hospitality packages, player meet-and-greet access, and exclusive partner events.</div></div>
+        <div class="asset"><div class="asset-title">Community programs</div><div class="asset-body">Co-branded activation through TFC Foundation — youth soccer, community events, and grassroots programming with your brand at the centre.</div></div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-num">Slide 05 — Partnership Tiers</div>
+      <div class="slide-title">Partnership structure.</div>
+      <div class="slide-sub">Three tiers designed to fit different objectives and investment levels. All tiers include FIFA World Cup 2026 integration at BMO Field.</div>
+      <div class="tier-grid">
+        <div class="tier">
+          <div class="tier-name">Official Partner</div>
+          <ul class="tier-list">
+            <li>Category exclusivity in your sector</li>
+            <li>BMO Field LED board presence</li>
+            <li>Social media content integration (4x/month)</li>
+            <li>Email newsletter feature (bi-monthly)</li>
+            <li>2 matchday hospitality packages</li>
+            <li>FIFA World Cup co-branded activation</li>
+          </ul>
+        </div>
+        <div class="tier gold-tier">
+          <div class="tier-name">Presenting Partner</div>
+          <ul class="tier-list">
+            <li>Everything in Official +</li>
+            <li>Naming rights for a stadium zone</li>
+            <li>Jersey sleeve patch branding</li>
+            <li>Dedicated content series (weekly)</li>
+            <li>Player ambassador integration</li>
+            <li>6 matchday hospitality packages</li>
+            <li>FIFA World Cup featured activation</li>
+          </ul>
+        </div>
+        <div class="tier pres-tier">
+          <div class="tier-name">Principal Partner</div>
+          <ul class="tier-list">
+            <li>Everything in Presenting +</li>
+            <li>Front-of-shirt branding (main sponsor)</li>
+            <li>Title naming rights partnership</li>
+            <li>Full digital takeover capability</li>
+            <li>Exclusive community program branding</li>
+            <li>12 matchday hospitality packages</li>
+            <li>FIFA World Cup headline activation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-num">Slide 06 — Next Steps</div>
+      <div class="slide-title">Let's build something together.</div>
+      <div class="slide-sub">The 2026 season — Toronto FC's 20th year, with the FIFA World Cup at BMO Field — is the most significant platform opportunity in the club's history. We'd love to build it with you.</div>
+      <div style="background:rgba(227,24,55,.08);border:1px solid rgba(227,24,55,.2);padding:24px 28px;margin-top:20px">
+        <div style="font-family:'Oswald',sans-serif;font-size:18px;color:var(--white);margin-bottom:12px">Proposed next steps</div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;color:rgba(255,255,255,.65)"><span style="color:var(--red);font-weight:600;margin-right:8px">01</span>Partnership alignment call — 30 minutes to discuss brand objectives and fit</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.65)"><span style="color:var(--red);font-weight:600;margin-right:8px">02</span>Custom proposal — tailored package built around your specific goals</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.65)"><span style="color:var(--red);font-weight:600;margin-right:8px">03</span>Stadium site visit — BMO Field walkthrough and matchday experience</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.65)"><span style="color:var(--red);font-weight:600;margin-right:8px">04</span>Agreement — partner in time for the 2026 season launch</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;font-size:13px;color:rgba(255,255,255,.4)">Jordan Vader, SVP Global Partnerships, MLSE  ·  partnerships@mlse.com  ·  torontofc.ca/partnerships</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ 05: RECAP ══ -->
+<div class="sec" id="s-recap">
+  <div class="piece-hdr">
+    <div class="ph-num">Piece 05 — Post-Campaign Recap Report</div>
+    <div class="ph-title">Campaign Recap:<br>"The Rebuild Is Real" — Q1 2026</div>
+    <div class="ph-desc">A post-campaign performance report as presented to a brand partner at the end of a quarter. Shows accountability, results vs. objectives, and a renewal recommendation — the document every sponsor asks for.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-label">Executive summary</span><span class="card-title">Q1 2026 · January – March</span></div>
+    <div class="card-body">
+      <p style="font-size:14px;color:rgba(255,255,255,.65);line-height:1.8;font-weight:300">The "Rebuild Is Real" campaign launched across all channels in February 2026, targeting lapsed TFC fans and new soccer audiences activated by the upcoming FIFA World Cup. Q1 results exceeded targets across all primary KPIs — driven by strong organic social performance, high email open rates on the season launch sequence, and earned media coverage from the Walker Zimmerman and Djordje Mihailovic signing announcements. The FIFA 2026 announcement of Canada's June 12 home game at BMO Field created a significant organic moment that amplified campaign messaging beyond paid media reach.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-label">Results vs. objectives</span><span class="card-title">KPI performance — Q1 2026</span></div>
+    <div class="card-body" style="padding:0">
+      <div class="recap-results">
+        <div class="rr"><div class="rr-n">89%</div><div class="rr-label">Season ticket renewal rate</div><div class="rr-vs">Target: 85% ↑</div></div>
+        <div class="rr"><div class="rr-n">+18%</div><div class="rr-label">New season ticket sales vs. 2025</div><div class="rr-vs">Target: +12% ↑</div></div>
+        <div class="rr"><div class="rr-n">7.2M</div><div class="rr-label">Campaign hashtag #TFCRebuilds impressions</div><div class="rr-vs">Target: 5M ↑</div></div>
+        <div class="rr"><div class="rr-n">+22%</div><div class="rr-label">Social media follower growth across platforms</div><div class="rr-vs">Target: +15% ↑</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-label">Channel breakdown</span><span class="card-title">What performed and why</span></div>
+    <div class="card-body">
+      <div class="asset-grid">
+        <div class="asset">
+          <div class="asset-title">Instagram — strongest performer</div>
+          <div class="asset-body">The "20 years. One city." launch Reel generated 1.2M organic views — TFC's highest-performing organic post in 18 months. Fan culture content (Red Patch Boys Q&A) drove the highest save rate of any post in Q1. Recommendation: increase Reel frequency to 4x/week in Q2.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Email — exceeded benchmarks</div>
+          <div class="asset-body">Season launch sequence averaged 44% open rate across 6 emails — well above the 22% industry average for sports teams. The Zimmerman signing announcement email had the highest CTR (8.2%) of any email in TFC's 2026 database sends. List segmentation by lapsed vs. active fans drove personalization that lifted performance.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">OOH — brand awareness lift</div>
+          <div class="asset-body">TTC King Street and Exhibition station OOH reported 14% aided brand awareness lift in post-campaign survey among 25–40 Toronto residents. Liberty Village proximity correlated with a 23% increase in website visits from the surrounding postal codes during the 3-week flight.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Earned media — outperformed forecast</div>
+          <div class="asset-body">Globe and Mail, Toronto Star, and The Athletic Canada all ran feature pieces on TFC's rebuild story — directly tied to the media day positioning. Combined readership of 2.1M. Earned media value estimated at $340,000 CAD against a paid media investment of $180,000 in Q1.</div>
+        </div>
+      </div>
+
+      <div class="recap-quote">
+        <div class="rq-text">"The rebuild story gave us something to write about. Most teams in transition go quiet — TFC leaned in, and it showed in the coverage we were able to generate. The FIFA angle gave us a national peg that turned a local club story into a Canadian sport story."</div>
+        <div class="rq-attr">— Sports correspondent, The Athletic Canada (paraphrased)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-label">Partner performance</span><span class="card-title">Sponsor visibility & activation results</span></div>
+    <div class="card-body">
+      <div class="recap-results">
+        <div class="rr"><div class="rr-n">4.8M</div><div class="rr-label">Sponsor logo impressions across digital and social channels</div></div>
+        <div class="rr"><div class="rr-n">18</div><div class="rr-label">Co-branded content pieces published in Q1</div></div>
+        <div class="rr"><div class="rr-n">92%</div><div class="rr-label">Fan brand recall for primary sponsor (matchday survey)</div></div>
+        <div class="rr"><div class="rr-n">+31%</div><div class="rr-label">Partner website traffic from TFC co-branded content</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><span class="card-label">Q2 recommendations</span><span class="card-title">What we do next</span></div>
+    <div class="card-body">
+      <div class="asset-grid">
+        <div class="asset">
+          <div class="asset-title">Double down on Instagram Reels</div>
+          <div class="asset-body">Q1 data confirms Reels outperform all other formats by 3–4x. Increase to 4 Reels/week in Q2. Prioritise player personality content and behind-the-scenes access — both outperformed tactical and promotional content in engagement.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Activate the FIFA June 12 moment now</div>
+          <div class="asset-body">Canada's World Cup home game is 6 weeks away. Begin building the content arc immediately — countdown content, national pride storytelling, and stadium transformation documentation. This is the single biggest earned media opportunity in TFC's history.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Expand email segmentation</div>
+          <div class="asset-body">Add a third segment for "new FIFA-activated fans" — people who have engaged with TFC content since the World Cup announcement but have never purchased a ticket. Build a dedicated 4-email nurture sequence targeting their first match attendance.</div>
+        </div>
+        <div class="asset">
+          <div class="asset-title">Partnership renewal recommendation</div>
+          <div class="asset-body">All KPIs exceeded targets in Q1. Partner visibility, co-branded content performance, and website referral traffic all outperformed Q1 2025 benchmarks. Strongly recommend multi-year renewal discussion ahead of Q4. The FIFA 2026 peak in Q2/Q3 will be the highest-value activation period in the partnership's history.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<footer class="footer">
+  <div class="footer-brand">Mihir Kore <span>· Sports Marketing Portfolio</span></div>
+  <div class="footer-note">m.kore21003@gmail.com · 416-839-8252 · linkedin.com/in/mihirkore · Toronto, ON</div>
+</footer>
+
+<script>
+function sw(id, el) {
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('on'));
+  if (el) el.classList.add('on');
+  const sec = document.getElementById('s-' + id);
+  if (sec) {
+    sec.classList.add('on');
+    window.scrollTo({ top: document.querySelector('.main').offsetTop - 20, behavior: 'smooth' });
+  }
+}
+// fix hero buttons
+document.querySelectorAll('.btn-red, .btn-outline').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const tabs = document.querySelectorAll('.ntab');
+    if (this.textContent.includes('View')) sw('activation', tabs[0]);
+    else sw('pitch', tabs[3]);
+  });
+});
+</script>
+</body>
+</html>
